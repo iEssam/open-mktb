@@ -1,0 +1,46 @@
+{
+  admin off
+  log {
+    level ERROR
+    output discard
+  }
+}
+
+(api) {
+  handle_path /auth/v1/* {
+    reverse_proxy auth:9999
+  }
+  handle_path /rest/v1/* {
+    reverse_proxy rest:3000
+  }
+  handle_path /storage/v1/* {
+    reverse_proxy storage:5000
+  }
+  handle /realtime/v1/websocket {
+    rewrite * /socket/websocket
+    reverse_proxy realtime:4000 {
+      header_up Host realtime-dev.localhost
+    }
+  }
+  handle {
+    respond 404
+  }
+}
+
+:8000 {
+  import api
+}
+
+{$PUBLIC_SITE} {
+  handle_path /backend/* {
+    route {
+      request_header -Cookie
+      @unlisted not path /auth/v1/token /auth/v1/logout /auth/v1/user /auth/v1/verify /auth/v1/.well-known/jwks.json /auth/v1/health /rest/v1/* /storage/v1/object/* /realtime/v1/websocket
+      respond @unlisted 404
+      import api
+    }
+  }
+  handle {
+    reverse_proxy app:3000
+  }
+}

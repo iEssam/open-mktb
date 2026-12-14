@@ -1,0 +1,684 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f4f1ea;
+  --surface: #fbfaf7;
+  --surface-2: #eeeae1;
+  --surface-3: #e4dfd3;
+  --surface-overlay: var(--surface);
+  --surface-overlay-hover: var(--surface-2);
+  --line: rgba(28, 26, 22, 0.08);
+  --line-strong: rgba(28, 26, 22, 0.16);
+  --text: #1a1916;
+  --muted: #6e6a62;
+  --faint: #a29d92;
+
+  --blue: #3152c9;
+  --red: #c9472e;
+  --yellow: #e2ad3b;
+  --yellow-fill: var(--yellow);
+  --green: #1f7a58;
+  --ivory: #ece6da;
+  --ink: #151513;
+
+  --shadow: 0 0.5px 0 rgba(28, 26, 22, 0.05), 0 18px 40px -28px rgba(28, 26, 22, 0.35);
+  --elevation-shadow-near: rgb(28 26 22 / 0.12);
+  --elevation-shadow-far: rgb(28 26 22 / 0.21);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #111110;
+  --surface: #191917;
+  --surface-2: #21211e;
+  --surface-3: #2b2b27;
+  --surface-overlay: var(--surface-2);
+  --surface-overlay-hover: var(--surface-3);
+  --line: rgba(255, 252, 245, 0.07);
+  --line-strong: rgba(255, 252, 245, 0.13);
+  --text: #f2efe8;
+  --muted: #9c988f;
+  --faint: #5f5c56;
+
+  --blue: #4766dc;
+  --red: #d4533a;
+  --yellow: #e6b445;
+  --green: #2a8a65;
+  --ivory: #e9e3d6;
+
+  --shadow: 0 0.5px 0 rgba(255, 252, 245, 0.04), 0 20px 44px -30px rgba(0, 0, 0, 0.9);
+  --elevation-shadow-near: rgb(0 0 0 / 0.27);
+  --elevation-shadow-far: rgb(0 0 0 / 0.44);
+  color-scheme: dark;
+}
+
+:root[data-theme="alula"] {
+  --bg: color-mix(in oklab, #fefefe 85%, #e1cbb3);
+  --surface: #fefefe;
+  --surface-2: color-mix(in oklab, #fefefe 64%, #e1cbb3);
+  --surface-3: color-mix(in oklab, #fefefe 48%, #c9ad94);
+  --line: color-mix(in oklab, #936c51 19%, transparent);
+  --line-strong: color-mix(in oklab, #936c51 42%, transparent);
+  --text: #343434;
+  --muted: #3d3e31;
+  --faint: color-mix(in oklab, #936c51 67%, #2a1d13);
+
+  --blue: color-mix(in oklab, #6b92b3 57%, #2a2320);
+  --red: #791a0f;
+  --yellow: color-mix(in oklab, #f38b3a 49%, #791a0f);
+  --yellow-fill: #f38b3a;
+  --green: #30533e;
+  --ivory: #e1cbb3;
+  --ink: #0c0302;
+
+  --shadow: 0 0.5px 0 var(--line), 0 18px 40px -28px var(--line-strong);
+  --elevation-shadow-near: rgb(42 29 19 / 0.12);
+  --elevation-shadow-far: rgb(42 29 19 / 0.23);
+  color-scheme: light;
+}
+
+:root[data-theme="khuzama"] {
+  --bg: #f1f1f7;
+  --surface: color-mix(in oklab, white 75%, var(--bg));
+  --surface-2: color-mix(in oklab, var(--bg) 58%, var(--ivory));
+  --surface-3: var(--ivory);
+  --line: color-mix(in oklab, #7d5ead 17%, transparent);
+  --line-strong: color-mix(in oklab, #7d5ead 34%, transparent);
+  --text: #000000;
+  --muted: color-mix(in oklab, var(--blue) 76%, var(--text));
+  --faint: color-mix(in oklab, var(--blue) 88%, var(--text));
+
+  --blue: #72569d;
+  --yellow: color-mix(in oklab, var(--yellow-fill) 70%, var(--text));
+  --yellow-fill: #d89134;
+  --ivory: #dbc4e9;
+  --ink: var(--text);
+
+  --shadow: 0 0.5px 0 var(--line), 0 18px 40px -28px var(--line-strong);
+  --elevation-shadow-near: rgb(47 30 72 / 0.13);
+  --elevation-shadow-far: rgb(47 30 72 / 0.22);
+  color-scheme: light;
+}
+
+/* Fixed colours across themes. Inline styles reach them through COLOR in lib/design/tokens.ts. */
+:root {
+  --on-light: #1a1916; /* Text on yellow and ivory fills. Equals the light theme's --text. */
+  --on-dark: #f2efe8; /* Text on ink fills. Equals the dark theme's --text. */
+  --brand-ink: #1d1d1a; /* The "ink" project colour's fill. Deliberately not --ink (#151513); see docs/DESIGN-SYSTEM.md. */
+  --charcoal: #141416; /* Text on yellow in a few places, and the dark stripe of a face-down card. */
+  --charcoal-2: #1f1f23; /* The light stripe of a face-down card. */
+  --toast: #0a0a0b;
+  --toast-text: #f5f2ec;
+  --banner-danger: #B3261E;
+  --banner-warning: #8a5a00;
+
+  /* The landing page's dark security section. */
+  --landing-bg: #151513; /* Equals --ink. */
+  --landing-text: #f2efe8; /* Equals the dark theme's --text. */
+  --landing-body: #c9c4b9;
+  --landing-muted: #a7a297;
+  --landing-panel: #21211e; /* Equals the dark theme's --surface-2. */
+  --landing-well: #191917; /* Equals the dark theme's --surface. */
+  --landing-code: #8a857b;
+  --landing-ok: #3fa77c;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-overlay-hover: var(--surface-overlay-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-yellow: var(--yellow);
+  --color-yellow-fill: var(--yellow-fill);
+  --color-green: var(--green);
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-thmanyah-sans), system-ui, sans-serif;
+  --font-display: var(--font-thmanyah-display), var(--font-thmanyah-sans), serif;
+  --shadow-card: var(--shadow);
+  --shadow-floating: 0 2px 4px var(--elevation-shadow-near), 0 8px 20px -7px var(--elevation-shadow-far);
+  --shadow-dialog: 0 4px 10px var(--elevation-shadow-near), 0 20px 44px -10px var(--elevation-shadow-far);
+  --shadow-dragged: 0 3px 6px var(--elevation-shadow-near), 0 14px 26px -8px var(--elevation-shadow-far);
+  --shadow-hairline: inset 0 0 0 0.5px var(--line-strong); /* Same as .hairline. */
+  --shadow-divider: 0 1px 0 var(--line);
+
+  /* Brand-fixed colours (see the second :root block). */
+  --color-on-light: var(--on-light);
+  --color-on-dark: var(--on-dark);
+  --color-brand-ink: var(--brand-ink);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-2: var(--charcoal-2);
+  --color-toast: var(--toast);
+  --color-toast-text: var(--toast-text);
+  --color-banner-danger: var(--banner-danger);
+  --color-banner-warning: var(--banner-warning);
+
+  /*
+   * Font sizes, named by their size in px at the 16px root (the root grows to 19px on wide
+   * screens, so text-13 is 0.8125rem, not 13px). They set font-size only, like text-[…] did.
+   * The scale is whole pixels. text-legacy-* are near-duplicates kept so existing screens
+   * stay pixel-identical: never use them in new code.
+   */
+  --text-9: 0.5625rem;
+  --text-10: 0.625rem;
+  --text-legacy-0\.65: 0.65rem; /* 10.4px. Use text-10. */
+  --text-legacy-0\.6562: 0.6562rem; /* 10.4992px. Use text-10. */
+  --text-11: 0.6875rem;
+  --text-legacy-0\.7: 0.7rem; /* 11.2px. Use text-11. */
+  --text-legacy-0\.7188: 0.7188rem; /* 11.5008px. Use text-12. */
+  --text-legacy-0\.72: 0.72rem; /* 11.52px. Use text-12. */
+  --text-12: 0.75rem;
+  --text-legacy-0\.78: 0.78rem; /* 12.48px. Use text-12. */
+  --text-legacy-0\.7812: 0.7812rem; /* 12.4992px. Use text-12. */
+  --text-legacy-0\.8: 0.8rem; /* 12.8px. Use text-13. */
+  --text-13: 0.8125rem;
+  --text-legacy-0\.82: 0.82rem; /* 13.12px. Use text-13. */
+  --text-legacy-0\.8438: 0.8438rem; /* 13.5008px. Use text-14. */
+  --text-legacy-0\.85: 0.85rem; /* 13.6px. Use text-14. */
+  --text-14: 0.875rem;
+  --text-legacy-0\.88: 0.88rem; /* 14.08px. Use text-14. */
+  --text-legacy-0\.9: 0.9rem; /* 14.4px. Use text-14. */
+  --text-legacy-0\.9062: 0.9062rem; /* 14.4992px. Use text-14. */
+  --text-legacy-0\.9063: 0.9063rem; /* 14.5008px. Use text-15. */
+  --text-legacy-0\.92: 0.92rem; /* 14.72px. Use text-15. */
+  --text-15: 0.9375rem;
+  --text-legacy-0\.95: 0.95rem; /* 15.2px. Use text-15. */
+  --text-legacy-0\.9687: 0.9687rem; /* 15.4992px. Use text-15. */
+  --text-legacy-0\.9688: 0.9688rem; /* 15.5008px. Use text-16. */
+  --text-16: 1rem;
+  --text-17: 1.0625rem;
+  --text-18: 1.125rem;
+  --text-19: 1.1875rem;
+  --text-legacy-1\.2: 1.2rem; /* 19.2px. Use text-19. */
+  --text-20: 1.25rem;
+  --text-21: 1.3125rem;
+  --text-legacy-1\.35: 1.35rem; /* 21.6px. Use text-22. */
+  --text-22: 1.375rem;
+  --text-24: 1.5rem;
+  --text-legacy-1\.6: 1.6rem; /* 25.6px. Use text-26. */
+  --text-26: 1.625rem;
+  --text-27: 1.6875rem;
+  --text-28: 1.75rem;
+  --text-legacy-1\.8: 1.8rem; /* 28.8px. Use text-28. */
+  --text-30: 1.875rem;
+  --text-32: 2rem;
+  --text-34: 2.125rem;
+  --text-36: 2.25rem;
+  --text-38: 2.375rem;
+  --text-40: 2.5rem;
+  --text-legacy-2\.6: 2.6rem; /* 41.6px. Use text-42. */
+  --text-42: 2.625rem;
+  --text-44: 2.75rem;
+  --text-50: 3.125rem;
+  --text-56: 3.5rem;
+  --text-legacy-3\.6: 3.6rem; /* 57.6px. Use text-56. */
+  --text-68: 4.25rem;
+  --text-px-13: 13px; /* A fixed 13px that does not grow with the root. Use text-13. */
+  --text-em-1\.125: 1.125em; /* Relative to the parent, for headings inside Markdown. */
+  --text-em-1\.25: 1.25em;
+
+  /* Corner radii in px. The scale is even pixels; rounded-legacy-* are near-duplicates kept for exact pixels. */
+  --radius-legacy-3: 3px; /* Use rounded-2 or rounded-4. */
+  --radius-legacy-5: 5px; /* Use rounded-4 or rounded-6. */
+  --radius-6: 6px;
+  --radius-legacy-7: 7px; /* Use rounded-6 or rounded-8. */
+  --radius-8: 8px;
+  --radius-legacy-9: 9px; /* Use rounded-8 or rounded-10. */
+  --radius-10: 10px;
+  --radius-legacy-11: 11px; /* Use rounded-10 or rounded-12. */
+  --radius-12: 12px;
+  --radius-legacy-13: 13px; /* Use rounded-12 or rounded-14. */
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-18: 18px;
+  --radius-20: 20px;
+  --radius-22: 22px;
+  --radius-24: 24px;
+  --radius-26: 26px;
+  --radius-28: 28px;
+  --radius-32: 32px;
+  --radius-pill: 999px; /* Not rounded-full (infinite radius); kept for the two places that use it. */
+
+  /* Stacking order. Use these instead of numbers. */
+  --z-index-raised: 10; /* Above siblings inside a component. */
+  --z-index-sticky: 20; /* Sticky page headers and bars, row menus. */
+  --z-index-nav: 30; /* Sidebar and bottom navigation. */
+  --z-index-dropdown: 40; /* Marketing header, account and workspace menus. */
+  --z-index-sheet: 50; /* Task sheet. */
+  --z-index-dialog: 55; /* Modal dialogs and their backdrop. */
+  --z-index-float: 60; /* Floating bars, nudges, page scrollbar. */
+  --z-index-command: 70; /* Command menu and toast. */
+  --z-index-menu: 80; /* Context and project menus. */
+  --z-index-popover: 90; /* Date pickers and selects. */
+  --z-index-banner: 200; /* Connection banners and the listbox above everything. */
+  --z-index-takeover: 300; /* Workspace switch screen. */
+
+  /* Easing curves. EASE in lib/design/tokens.ts has the same curves for Motion. */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1); /* The standard curve. */
+  --ease-reveal: cubic-bezier(0.6, 0, 0.3, 1); /* Theme switch. */
+  --ease-rise: cubic-bezier(0.2, 0.9, 0.2, 1); /* Bars growing in. */
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html {
+  font-size: 16px;
+}
+@media (min-width: 1440px) {
+  html { font-size: 17px; }
+}
+@media (min-width: 1680px) {
+  html { font-size: 18px; }
+}
+@media (min-width: 1880px) {
+  html { font-size: 19px; }
+}
+
+body {
+  font-family: var(--font-thmanyah-sans), system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display {
+  font-family: var(--font-thmanyah-display), var(--font-thmanyah-sans), serif;
+  font-feature-settings: "swsh" 1;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.display-no-swash {
+  font-feature-settings: normal;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--surface-3) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html.page-scrollbar {
+  scrollbar-width: none;
+}
+
+html.page-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.page-scrollbar-track {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 60;
+  width: 12px;
+  touch-action: none;
+}
+
+html:has([data-task-sheet-backdrop], [data-command-backdrop]) .page-scrollbar-track {
+  pointer-events: none;
+}
+
+.page-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 3px;
+  width: 5px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  opacity: 0.7;
+  cursor: default;
+  transition: width 150ms ease, opacity 150ms ease, background-color 150ms ease;
+}
+
+.page-scrollbar-track[data-active] .page-scrollbar-thumb {
+  opacity: 1;
+}
+
+.page-scrollbar-track:hover .page-scrollbar-thumb,
+.page-scrollbar-track[data-dragging] .page-scrollbar-thumb {
+  width: 8px;
+  opacity: 1;
+  background: var(--muted);
+}
+
+html:has(.page-scrollbar-track[data-dragging]) {
+  user-select: none;
+}
+
+.curved-scroll-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: inherit;
+  border-radius: inherit;
+}
+
+.curved-scroll-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: inherit;
+}
+
+.curved-scrollbar {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+  touch-action: none;
+  z-index: 1;
+}
+
+.curved-scrollbar-track {
+  stroke: transparent;
+  stroke-width: 16px;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.curved-scrollbar-thumb {
+  stroke: var(--surface-3);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke 150ms ease;
+}
+
+.curved-scrollbar:hover .curved-scrollbar-thumb,
+.curved-scrollbar[data-dragging] .curved-scrollbar-thumb {
+  stroke: var(--muted);
+}
+
+.curved-scrollbar:focus-visible {
+  outline: none;
+}
+
+.curved-scrollbar:focus-visible .curved-scrollbar-thumb {
+  stroke: var(--blue);
+  stroke-width: 4px;
+}
+
+@media (min-width: 640px) {
+  .curved-scroll-ready {
+    scrollbar-width: none;
+  }
+
+  .curved-scroll-ready::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .curved-scrollbar { display: none; }
+  .curved-scroll-ready { scrollbar-width: auto; }
+  .curved-scroll-ready::-webkit-scrollbar { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curved-scrollbar-thumb, .page-scrollbar-thumb { transition: none; }
+}
+
+.confirmation-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.confirmation-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.num {
+  font-variant-numeric: lining-nums;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.68;
+}
+
+.hairline {
+  box-shadow: inset 0 0 0 0.5px var(--line-strong);
+}
+
+@keyframes nudge-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(2deg); }
+}
+.wiggle { animation: nudge-wiggle 0.6s ease-in-out; }
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* Placeholders follow the interface direction. Entered text uses the field's dir. */
+html[dir="rtl"] :is(input, textarea):placeholder-shown {
+  direction: rtl;
+  text-align: start;
+}
+
+html[dir="ltr"] :is(input, textarea):placeholder-shown {
+  direction: ltr;
+  text-align: start;
+}
+
+textarea::-webkit-resizer {
+  background:
+    linear-gradient(var(--muted) 0 0) center calc(50% - 2px) / 8px 1px no-repeat,
+    linear-gradient(var(--muted) 0 0) center calc(50% + 2px) / 8px 1px no-repeat;
+}
+
+/* Text fields show focus with their border and caret; the offset outline on top of that was a double ring. */
+input:not([type="checkbox"], [type="radio"], [type="range"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[contenteditable="true"]:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--blue) 30%, transparent);
+}
+
+
+@property --vt-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-switching]::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 44px), transparent var(--vt-r));
+  mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 44px), transparent var(--vt-r));
+  animation: vt-reveal var(--vt-d) var(--ease-reveal) both;
+}
+html[data-theme-switching]::view-transition-old(root) {
+  animation: vt-recede var(--vt-d) var(--ease-reveal) both;
+}
+@keyframes vt-reveal {
+  from { --vt-r: 0px; }
+  to { --vt-r: var(--vt-R); }
+}
+@keyframes vt-recede {
+  to { filter: brightness(0.86) saturate(0.85); }
+}
+
+.theme-ring {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  view-transition-name: theme-ring;
+  border: 1.5px solid color-mix(in oklab, var(--yellow) 75%, white);
+  box-shadow:
+    0 0 36px 6px color-mix(in oklab, var(--yellow) 32%, transparent),
+    inset 0 0 36px 6px color-mix(in oklab, var(--yellow) 22%, transparent);
+}
+::view-transition-group(theme-ring) {
+  animation: none;
+}
+::view-transition-old(theme-ring) {
+  display: none;
+}
+::view-transition-new(theme-ring) {
+  animation: vt-ring var(--vt-d) var(--ease-reveal) both;
+}
+@keyframes vt-ring {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+
+body.island-dragging,
+body.island-dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+
+@keyframes mk-bar-rise {
+  from { transform: scaleY(0.12); opacity: 0.4; }
+}
+.mk-bar {
+  transform-origin: bottom;
+  animation: mk-bar-rise 1100ms var(--ease-rise) both;
+}
+@keyframes mk-bar-loading {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.mk-bar.mk-bar-loading { animation: mk-bar-loading 900ms ease-in-out infinite; }
+@keyframes mk-cipher {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.mk-cipher { animation: mk-cipher 2.6s ease-in-out infinite; }
+.mk-legal h2 { font-family: var(--font-thmanyah-display), var(--font-thmanyah-sans), serif; font-weight: 700; font-size: 1.5rem; line-height: 1.4; margin-top: 2.75rem; margin-bottom: 0.75rem; scroll-margin-top: 6rem; }
+.mk-legal h3 { font-weight: 700; font-size: 1.0625rem; margin-top: 1.5rem; margin-bottom: 0.4rem; }
+.mk-legal p, .mk-legal li { color: color-mix(in oklab, var(--text) 82%, var(--muted)); font-size: 1rem; line-height: 2; }
+.mk-legal p + p { margin-top: 0.75rem; }
+.mk-legal ul { margin-top: 0.5rem; padding-inline-start: 1.25rem; list-style: disc; }
+.mk-legal li + li { margin-top: 0.35rem; }
+.mk-legal li::marker { color: var(--faint); }
+.mk-legal strong { color: var(--text); font-weight: 700; }
+.mk-legal a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+@keyframes invite-glow {
+  0%, 100% { box-shadow: 0 0 0 0.5px color-mix(in oklab, var(--blue) 30%, transparent), 0 0 10px -2px color-mix(in oklab, var(--blue) 22%, transparent); }
+  50% { box-shadow: 0 0 0 0.5px color-mix(in oklab, var(--blue) 45%, transparent), 0 0 16px -2px color-mix(in oklab, var(--blue) 38%, transparent); }
+}
+.invite-glow { animation: invite-glow 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mk-bar, .mk-bar-loading, .mk-cipher, .invite-glow { animation: none !important; }
+  .invite-glow { box-shadow: 0 0 0 0.5px color-mix(in oklab, var(--blue) 40%, transparent), 0 0 12px -2px color-mix(in oklab, var(--blue) 28%, transparent); }
+}
+
+html[data-locale-switching] body { opacity: 0.55; cursor: progress; transition: opacity 180ms ease; }
+html[data-locale-arrived] body { animation: locale-arrive 320ms var(--ease-out-quint); }
+@keyframes locale-arrive { from { opacity: 0.55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-locale-switching] body { transition: none; }
+  html[data-locale-arrived] body { animation: none; }
+}
+
+.too-narrow {
+  display: none;
+}
+
+@media (max-width: 279.98px) {
+  body > :not(.too-narrow) {
+    display: none !important;
+  }
+
+  .too-narrow {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .too-narrow-art .squeeze-wall-start { animation: squeeze-in-start 1.4s ease-in-out infinite alternate; }
+  .too-narrow-art .squeeze-wall-end { animation: squeeze-in-end 1.4s ease-in-out infinite alternate; }
+  .too-narrow-art .squeeze-body { animation: squeeze-strain 0.7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  .too-narrow-art .squeeze-body-late { animation-delay: -0.35s; }
+  .too-narrow-art .squeeze-lines { animation: squeeze-flash 1.4s ease-in-out infinite alternate; }
+}
+@keyframes squeeze-in-start { to { transform: translateX(3px); } }
+@keyframes squeeze-in-end { to { transform: translateX(-3px); } }
+@keyframes squeeze-strain { to { transform: scale(1.025, 0.985); } }
+@keyframes squeeze-flash { from { opacity: 0.2; } to { opacity: 1; } }

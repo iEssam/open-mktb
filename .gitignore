@@ -1,0 +1,43 @@
+.release-review/
+
+# Local installation inputs, generated credentials and data exports
+.env
+.env.*
+!.env.local.example
+deploy/instance.env
+deploy/optional.env
+deploy/.state/
+*.mktb
+*.mktb.partial
+backup.key
+*.dump
+*.sql.gz
+*.vault
+backups/
+node_modules
+.next
+.next-build
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env.workspace-test
+
+# throwaway verification scripts
+scripts/_tmp-*
+
+# Local security integration-test build and CLI cache
+.next-security-test
+.security-test-tsconfig.json
+supabase/.temp/
+test-results/
+.i18n-screenshots/
+
+# Visual regression: screenshots, reports and builds (never committed; see docs/VISUAL-REGRESSION.md)
+.visual/
+.next-visual-*/
+.visual-tsconfig.json
+
+/app/fonts/thmanyah*.woff2
+/NOTICE-REVIEW.json
+/THIRD-PARTY-NOTICES.txt

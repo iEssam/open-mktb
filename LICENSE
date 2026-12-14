@@ -1,0 +1,52 @@
+# MKTB (المكتب) Source-Available License
+
+**Version 1.0**
+
+Copyright © 2026 Essam Alghamedi. All rights reserved except as expressly granted in an approved license. MKTB (المكتب) is a Molham Studio product. Essam Alghamedi is the rights holder and licensor.
+
+This license applies only to versions that Essam Alghamedi has authorized for distribution under it. Possession of a private review copy does not authorize its distribution. For permissions and commercial licensing, contact [hello@molham.studio](mailto:hello@molham.studio).
+
+## 1. Scope
+
+“Software” means the MKTB code and documentation released under this license, including copies and modified versions. “You” means the individual exercising these rights or the organization on whose behalf that individual acts. Your organization includes its employees and contractors acting solely on its behalf.
+
+Third-party materials remain under their respective terms. See [Third-party materials](THIRD-PARTY.md). The [brand policy](TRADEMARKS.md) governs use of MKTB names and marks. This license does not limit rights you have independently under applicable law.
+
+## 2. Personal and internal use
+
+Subject to these terms, Essam Alghamedi grants you a worldwide, nonexclusive, royalty-free copyright license to copy, study, run, back up and modify the Software for personal use or your organization's internal operations. You may use it inside a for-profit business. You may use it to manage paid work, provided that your customers do not receive access to the Software as a service.
+
+You may make private modifications for personal or internal organizational use without publishing or disclosing them. You may rent infrastructure under your control. You may pay contractors for installation, consulting, maintenance and support provided that you retain control of the infrastructure, administrative access and operation of the instance. They must act under your direction, access the instance solely for your benefit and return or remove copies obtained for the engagement when it ends. These permissions do not authorize a contractor to host or manage MKTB as a service for third parties. If a contractor distributes a modified copy to a customer, section 3 applies to that distribution.
+
+## 3. Free redistribution
+
+You may distribute unmodified or modified copies to others at no charge, including through public forks, source archives, binaries and container images. You may submit patches and pull requests. Each recipient receives the rights in this license directly from the respective rights holders. When distributing, you must do all of the following.
+
+1. Give recipients this license, the brand policy, attribution, copyright notices and applicable third-party notices with the copy.
+2. Identify material changes and their dates. Clearly identify who maintains a modified version.
+3. If you distribute a modified version, give every recipient the complete corresponding source of that version under this license at no charge. Provide it with the copy or through a direct, working download alongside the copy at distribution time. Keep the source available for as long as you offer the modified copy. Include the preferred form for editing the Software, all modifications, build and installation scripts, dependency manifests and instructions to reproduce the build. Exclude secrets, private data and separately licensed materials you cannot redistribute. Identify external dependencies and explain how to obtain them. A compiled, minified or obfuscated copy alone does not satisfy this requirement. Do not distribute a modified version as closed-source software. Do not impose conditions or technical restrictions that prevent recipients from exercising these permissions.
+4. Require no payment, paid subscription, purchase, advertising commitment or other consideration in exchange for the Software or access to the download.
+
+Free distribution transfers a copy for the recipient to run. It does not authorize running an instance for that recipient. For example, you may offer a free download of a modified image that another team installs itself. You may not offer that team a free hosted workspace without permission.
+
+## 4. Uses requiring written permission
+
+Obtain a separate written agreement from Essam Alghamedi before you do any of the following, whether with the original Software, a modified build or a differently branded version.
+
+- Sell, resell, rent, license for a fee or bundle the Software with a paid product or service.
+- Host MKTB for third parties or provide managed MKTB services to them, whether paid or free. This includes public registration, customer workspaces and access by invitation.
+- Provide the Software's functionality to third parties as a service through an API, integration, embedded interface or white-label offering.
+
+The internal-use and contractor permissions in section 2 remain available. Selling your own unrelated goods or services does not by itself require a commercial agreement.
+
+## 5. Rights retained and contributions
+
+All rights outside the express grants remain with the respective rights holders. No patent license is expressly granted. No endorsement or agency relationship is created. Upstream submissions intended for incorporation into MKTB follow the separate [contribution process](CONTRIBUTING.md). Publishing a fork by itself is not a submission to the project.
+
+## 6. Term and termination
+
+The license continues for the approved version while you comply. For a first violation, you have 30 days from learning of it to correct it. Rights are suspended during the violation and automatically reinstated upon timely correction. If you do not correct it within that period, or if you violate the license again, the license terminates and reinstatement requires written agreement. Upon termination, stop using and distributing the Software and remove your copies except where retention is legally required. Compliant recipients' licenses are unaffected. Sections 5 through 7 survive termination.
+
+## 7. Warranty and liability
+
+To the extent permitted by applicable law, the Software is provided as is, without warranties, including warranties of merchantability, fitness for a particular purpose, title or noninfringement. You are responsible for operation, access control, backups and recovery. To the extent permitted by applicable law, the licensor and contributors are not liable for damages arising from use of the Software, including lost profits, lost data or business interruption. These exclusions do not apply to liability that applicable law does not allow the parties to exclude.

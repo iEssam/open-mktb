@@ -1,0 +1,23 @@
+{
+  "projectName": 120,
+  "projectDescription": 300,
+  "sprintName": 60,
+  "sprintGoal": 500,
+  "meetingTitle": 120,
+  "meetingDescription": 2000,
+  "meetingLink": 2048,
+  "taskTitle": 200,
+  "subtaskTitle": 200,
+  "taskDescription": 10000,
+  "comment": 5000,
+  "profileName": 120,
+  "profileTitle": 80,
+  "profileBio": 90,
+  "nudgeMessage": 120,
+  "placeName": 40,
+  "workspaceName": 120,
+  "bulkBytes": 1048576,
+  "bulkTasks": 200,
+  "jiraBytes": 5242880,
+  "jiraRows": 2000
+}

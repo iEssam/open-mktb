@@ -1,0 +1,69 @@
+{
+  "name": "office",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "prebuild": "node scripts/check-i18n.mjs && node --env-file-if-exists=.env.local scripts/check-env.mjs",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "notices": "node scripts/collect-notices.mjs",
+    "fonts": "node scripts/set-fonts.mjs",
+    "verify:migrations": "node scripts/verify-migrations.mjs --self-hosted",
+    "test": "npm run check:i18n && npm run verify:migrations"
+  },
+  "dependencies": {
+    "@dicebear/core": "^10.7.0",
+    "@dicebear/styles": "^10.6.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@hpke/core": "^1.9.0",
+    "@hpke/dhkem-x25519": "^1.8.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "@scure/bip39": "^2.4.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.118.0",
+    "blobatar": "^2.7.0",
+    "date-fns": "^4.4.0",
+    "fflate": "^0.8.3",
+    "lucide-react": "^1.62.0",
+    "motion": "^14.6.0",
+    "next": "^15.5.28",
+    "next-intl": "^4.14.9",
+    "oidc-provider": "9.13.3",
+    "papaparse": "^5.7.0",
+    "postgres": "4.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
+    "web-push": "3.6.7",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.13",
+    "@playwright/test": "^1.64.1",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.6.5",
+    "@types/oidc-provider": "9.13.1",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "3.6.4",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.32"
+    }
+  }
+}

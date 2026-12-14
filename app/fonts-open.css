@@ -1,0 +1,5 @@
+/* Both roles share the bilingual stack. The optional profile registers its own variables. */
+:root {
+  --font-thmanyah-sans: var(--font-geist), var(--font-plex-arabic);
+  --font-thmanyah-display: var(--font-geist), var(--font-plex-arabic);
+}

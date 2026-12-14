@@ -1,0 +1,224 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+umask 077
+base=$(pwd)
+case "$(uname -s)" in MINGW*|MSYS*) base=$(pwd -W) ;; esac
+project=${MKTB_PROJECT:-mktb}
+export MSYS_NO_PATHCONV=1
+# Compose gives shell variables precedence over --env-file. Keep this instance isolated.
+unset MKTB_URL MKTB_ADMIN_EMAIL DB_PASS JWT_SECRET ANON_KEY SERVICE_KEY REALTIME_KEY REALTIME_SECRET RELEASE_COOKIE PUBLIC_SITE HTTP_BIND HTTPS_BIND
+unset COMPOSE_PROFILES
+# Recreate the gateway when its bind-mounted routing file changes.
+GATEWAY_REV=$(cksum < deploy/Caddyfile)
+export GATEWAY_REV
+compose() {
+  docker compose -p "$project" --env-file deploy/.state/compose.env -f compose.yaml "$@"
+}
+state=deploy/.state
+volumes="db-data db-config objects certificates"
+fail() { echo "$*" >&2; exit 1; }
+case "$project" in ''|[-_]*|*[!a-z0-9_-]*) fail "Invalid Compose project name" ;; esac
+
+lock() {
+  mkdir -p "$state"
+  mkdir "$state/maintenance.lock" 2>/dev/null || fail "Maintenance already in progress. Check $state/maintenance.lock."
+  trap 'finish_maintenance' EXIT
+}
+finish_maintenance() {
+  if [ "${stop_on_failure:-}" = yes ] && [ -f "$state/incomplete" ]; then
+    echo "Maintenance failed. Keeping this stack offline for recovery." >&2
+    compose stop -t 60 || echo "Check container status manually." >&2
+  fi
+  rmdir "$state/maintenance.lock"
+}
+configure() {
+  test -f deploy/instance.env || fail "Copy deploy/instance.env.example to deploy/instance.env and set your URL and admin email."
+  docker run --rm --network none --user "$(id -u):$(id -g)" -w /config \
+    -v "$base/deploy:/config:ro" -v "$base/$state:/config/.state" \
+    node:22-bookworm node configure.mjs
+}
+build() {
+  compose build migrate
+  compose build app
+}
+migrate() {
+  compose up -d --wait --wait-timeout 200 db auth rest realtime storage
+  compose run --rm --no-deps -T migrate node deploy/migrate.mjs "$@"
+  compose up -d --wait --wait-timeout 150 app gateway
+}
+doctor() {
+  for service in db auth rest storage realtime app gateway; do
+    container=$(compose ps -q "$service")
+    if [ -z "$container" ] || [ "$(docker inspect --format '{{.State.Health.Status}}' "$container")" != healthy ]; then
+      fail "$service is not healthy"
+    fi
+  done
+  compose run --rm --no-deps -T migrate node deploy/migrate.mjs --check
+}
+empty_project() {
+  docker info >/dev/null
+  existing=$(docker ps -aq --filter "label=com.docker.compose.project=$project")
+  test -z "$existing" || fail "Existing containers for $project. Choose a new project."
+  for volume in $volumes; do
+    if docker volume inspect "${project}_$volume" >/dev/null 2>&1; then
+      fail "Existing volume ${project}_$volume. Refusing to overwrite data."
+    fi
+  done
+}
+installed() {
+  test -f "$state/compose.env" && test -f "$state/release" || fail "No installed release. See docs/SELF-HOSTING.md."
+  test "$(cat "$state/project")" = "$project" || fail "Use the original MKTB_PROJECT."
+  for volume in $volumes; do
+    owner=$(docker volume inspect --format '{{index .Labels "com.docker.compose.project"}}' "${project}_$volume")
+    test "$owner" = "$project" || fail "Unexpected volume owner"
+  done
+}
+snapshot() {
+  action=$1
+  shift
+  docker run --rm --network none "$@" -v "$base:/source:ro" \
+    node:22-bookworm node /source/deploy/snapshot.mjs "$action" "${archive:-}" "$(id -u)" "$(id -g)"
+}
+cold_snapshot() {
+  mode=$2
+  set -- "$1" -v "$base/deploy:/data/config:$mode" -v "$base/backups:/backups:$3"
+  for volume in $volumes; do
+    active=$(docker ps -q --filter "volume=${project}_$volume")
+    test -z "$active" || fail "Volume $volume still in use. Aborting."
+    set -- "$@" -v "${project}_$volume:/data/$volume:$mode"
+  done
+  snapshot "$@"
+}
+verify() {
+  archive=${1#backups/}
+  case "$archive" in */*|'') fail "Supply a filename from backups/" ;; esac
+  test -f "backups/$archive" && test -f "$state/backup.key" || fail "Missing archive or deploy/.state/backup.key"
+  snapshot verify -v "$base/backups:/backups:ro" -v "$base/deploy:/data/config:ro"
+}
+backup() {
+  test ! -e "$state/incomplete" || fail "Incomplete maintenance. Use the last verified backup."
+  installed
+  configure
+  doctor
+  mkdir -p backups
+  snapshot key --user "$(id -u):$(id -g)" -v "$base/backups:/backups:ro" -v "$base/$state:/data/config/.state"
+  archive="mktb-$(date -u +%Y%m%dT%H%M%SZ).mktb"
+  echo "Stopping writes for a consistent snapshot."
+  compose stop -t 60
+  cold_snapshot backup ro rw
+}
+record_release() {
+  printf '%s\n' "$project" > "$state/project"
+  printf '%s\n' "$version" > "$state/release.tmp"
+  mv "$state/release.tmp" "$state/release"
+}
+resume() {
+  test ! -e "$state/incomplete" || fail "Incomplete maintenance. Inspect the failure before starting."
+  compose start --wait --wait-timeout 200 db auth rest realtime storage app gateway
+}
+case "${1:-}" in
+  setup)
+    lock
+    docker compose version >/dev/null
+    docker info >/dev/null
+    version=$(snapshot release)
+    if [ -f "$state/release" ]; then
+      installed
+      test "$(cat "$state/release")" = "$version" || fail "Release changed. Use ./mktb update."
+    elif [ ! -f "$state/compose.env" ]; then
+      empty_project
+    elif [ ! -f "$state/installing" ]; then
+      fail "Unversioned installation. See ./mktb register in docs/SELF-HOSTING.md."
+    fi
+    test ! -e "$state/incomplete" || fail "Incomplete maintenance. See docs/SELF-HOSTING.md."
+    if [ -f "$state/installing" ]; then
+      test "$(cat "$state/installing")" = "$project $version" || fail "Retry setup with the original project and release."
+    fi
+    printf '%s\n' "$project $version" > "$state/installing"
+    configure
+    build
+    migrate
+    record_release
+    rm -f "$state/installing"
+    compose run --rm --no-deps -T bootstrap
+    ;;
+  register)
+    lock
+    test -f "$state/compose.env" && test ! -e "$state/release" && test ! -e "$state/incomplete" || fail "Expected an unversioned installation"
+    configure
+    doctor
+    version=$(snapshot release)
+    compose build migrate
+    doctor
+    record_release
+    ;;
+  status) compose ps ;;
+  stop)
+    lock
+    if [ -f "$state/project" ]; then
+      test "$(cat "$state/project")" = "$project" || fail "Use the original MKTB_PROJECT."
+    fi
+    compose stop -t 60
+    ;;
+  start) lock; installed; resume ;;
+  doctor) doctor ;;
+  backup)
+    lock
+    backup
+    resume
+    doctor
+    ;;
+  verify-backup) verify "${2:-}" ;;
+  restore)
+    lock
+    for file in deploy/instance.env deploy/optional.env "$state/compose.env" "$state/release" "$state/incomplete"; do
+      test ! -e "$file" || fail "Restore requires a clean checkout without instance data"
+    done
+    empty_project
+    expected=$(verify "${2:-}")
+    archive=${2#backups/}
+    version=$(snapshot release)
+    test "$version" = "$expected" || fail "Restore requires original release $expected and matching architecture"
+    touch "$state/incomplete"
+    for volume in $volumes; do
+      docker volume create --label "com.docker.compose.project=$project" \
+        --label "com.docker.compose.volume=$volume" "${project}_$volume" >/dev/null
+    done
+    cold_snapshot restore rw ro
+    configure
+    build
+    stop_on_failure=yes
+    migrate --check
+    doctor
+    record_release
+    rm -f "$state/incomplete"
+    echo "Restored and verified $archive"
+    ;;
+  update)
+    lock
+    installed
+    test ! -e "$state/incomplete" || fail "Incomplete maintenance. See docs/SELF-HOSTING.md."
+    configure
+    version=$(snapshot release)
+    db_image=$(docker inspect --format '{{.Config.Image}}' "$(compose ps -q db)")
+    target=$(compose config --images db)
+    test "$db_image" = "$target" || fail "Database image changes require a separate upgrade rehearsal."
+    # Build while the installed app is still serving. Keep its migration checker
+    # available until the pre-update snapshot has been verified.
+    compose build app
+    backup
+    if ! compose build migrate; then
+      resume
+      fail "Operator build failed before migration. The existing containers have been restarted."
+    fi
+    printf '%s\n' "$archive" > "$state/incomplete"
+    echo "Recovery point: backups/$archive. On failure keep services offline and restore the previous release."
+    stop_on_failure=yes
+    migrate
+    doctor
+    record_release
+    rm -f "$state/incomplete"
+    ;;
+  *) echo "Usage: ./mktb setup | status | doctor | start | stop | backup | verify-backup <file> | restore <file> | update | register"; exit 1 ;;
+esac
