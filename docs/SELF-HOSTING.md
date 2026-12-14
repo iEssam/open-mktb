@@ -15,7 +15,7 @@ For a server, point a dedicated DNS name at the host and allow inbound TCP ports
    ```
 
    ```dotenv
-   MKTB_URL=https://office.example.com
+   MKTB_URL=https://mktb.example.com
    MKTB_ADMIN_EMAIL=operator@example.com
    ```
 

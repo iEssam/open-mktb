@@ -7,7 +7,7 @@ if (!MKTB_URL || !URL.canParse(MKTB_URL)) throw new Error("Set MKTB_URL in deplo
 const site = new URL(MKTB_URL);
 const local = site.protocol === "http:" && site.hostname === "localhost" && Number(site.port) >= 1024;
 if (site.origin !== MKTB_URL || (!local && (site.protocol !== "https:" || site.port || !/^[a-z0-9.-]+$/.test(site.hostname)))) {
-  throw new Error("Use https://office.example.com or http://localhost:3480 without a path or trailing slash.");
+  throw new Error("Use https://mktb.example.com or http://localhost:3480 without a path or trailing slash.");
 }
 if (!MKTB_ADMIN_EMAIL || !/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]+$/i.test(MKTB_ADMIN_EMAIL) || MKTB_ADMIN_EMAIL.length > 254) {
   throw new Error("Set MKTB_ADMIN_EMAIL to your first administrator's address.");

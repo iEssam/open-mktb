@@ -25,7 +25,7 @@ Start with a fresh copy of the source on Linux with Docker Engine and Docker Com
    | Installation | Example URL | Requirements |
    | --- | --- | --- |
    | Local evaluation | `http://localhost:3480` | Open the browser on the Docker host. |
-   | Dedicated server | `https://office.example.com` | Use your own hostname, point DNS at the server and allow inbound TCP ports 80 and 443. |
+   | Dedicated server | `https://mktb.example.com` | Use your own hostname, point DNS at the server and allow inbound TCP ports 80 and 443. |
 
 3. Run setup in a private terminal. Keep the one-time link and generated credentials private.
 
