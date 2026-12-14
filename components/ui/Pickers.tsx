@@ -250,8 +250,8 @@ export function TimePicker({ value, onChange, after, min = "00:00", max = "23:45
                 }}
                 className={cx("flex w-full items-center justify-between gap-2 rounded-10 px-3 py-1.5 text-14 transition", sel ? "bg-text font-medium text-bg" : "hover:bg-surface-overlay-hover")}
               >
-                <span className="num">{label12(v)}</span>
-                {after && <span className={cx("text-11", sel ? "opacity-70" : "text-faint")}>{duration(m - start)}</span>}
+                <span className="num whitespace-nowrap">{label12(v)}</span>
+                {after && <span className={cx("num whitespace-nowrap text-11", sel ? "opacity-70" : "text-faint")}>{duration(m - start)}</span>}
               </button>
             );
           })}
